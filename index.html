@@ -803,14 +803,14 @@
     </div>
 
     <!-- =======================================================
-         VIEW 6: GAME 4 - FORTUNE WHEEL (Plays in Workshop & Game)
+         VIEW 6: GAME 5 - FORTUNE WHEEL (Plays in Workshop & Game)
          ======================================================= -->
     <div id="game-wheel" class="hidden space-y-4 animate-pop-in">
       <div class="flex items-center justify-between">
         <button onclick="navigateTo('view-arcade-hub')" class="text-xs text-slate-500 bg-white px-3 py-1.5 rounded-full border border-slate-200 active:scale-95">
           &larr; Arcade Hub
         </button>
-        <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">Game 4 of 6</span>
+        <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">Game 5 of 6</span>
       </div>
 
       <div class="text-center py-1">
@@ -837,14 +837,14 @@
     </div>
 
     <!-- =======================================================
-         VIEW 7: GAME 5 - FORTUNE COOKIE (Single Guaranteed Prophecy)
+         VIEW 7: GAME 4 - FORTUNE COOKIE (Single Guaranteed Prophecy)
          ======================================================= -->
     <div id="game-cookie" class="hidden space-y-4 animate-pop-in">
       <div class="flex items-center justify-between">
         <button onclick="navigateTo('view-arcade-hub')" class="text-xs text-slate-500 bg-white px-3 py-1.5 rounded-full border border-slate-200 active:scale-95">
           &larr; Arcade Hub
         </button>
-        <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">Game 5 of 6</span>
+        <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">Game 4 of 6</span>
       </div>
 
       <div class="text-center py-2">
@@ -1379,9 +1379,22 @@
           </div>
         </div>
 
-        <!-- Game 4 Wheel Customizer -->
+        <!-- Game 4 Cookie Customizer -->
+        <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-1.5">
+          <h4 class="font-bold text-xs text-slate-800">🥠 Game 4: Fortune Cookie Prize</h4>
+          <div>
+            <label class="block text-[9px] font-bold text-slate-500 uppercase">Prize Title</label>
+            <input type="text" id="adminCookieTitle" class="w-full mt-0.5 p-1.5 rounded-lg border border-slate-200 text-xs">
+          </div>
+          <div>
+            <label class="block text-[9px] font-bold text-slate-500 uppercase">Description</label>
+            <input type="text" id="adminCookieDesc" class="w-full mt-0.5 p-1.5 rounded-lg border border-slate-200 text-xs">
+          </div>
+        </div>
+
+        <!-- Game 5 Wheel Customizer -->
         <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
-          <h4 class="font-bold text-xs text-slate-800">🎡 Game 4: Fortune Wheel</h4>
+          <h4 class="font-bold text-xs text-slate-800">🎡 Game 5: Fortune Wheel</h4>
           <div class="flex items-center gap-3">
             <canvas id="workshopWheelCanvas" width="160" height="160" class="w-20 h-20 rounded-full border-2 border-amber-300"></canvas>
             <div class="flex-1 space-y-1">
@@ -1392,19 +1405,6 @@
           <div>
             <label class="block text-[9px] font-bold text-slate-500 uppercase">8 Wheel Slices (One Per Line)</label>
             <textarea id="adminWheelSlices" rows="4" class="w-full mt-0.5 p-1.5 rounded-lg border border-slate-200 text-xs font-mono"></textarea>
-          </div>
-        </div>
-
-        <!-- Game 5 Customizer -->
-        <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-1.5">
-          <h4 class="font-bold text-xs text-slate-800">🥠 Game 5: Fortune Cookie Prize</h4>
-          <div>
-            <label class="block text-[9px] font-bold text-slate-500 uppercase">Prize Title</label>
-            <input type="text" id="adminCookieTitle" class="w-full mt-0.5 p-1.5 rounded-lg border border-slate-200 text-xs">
-          </div>
-          <div>
-            <label class="block text-[9px] font-bold text-slate-500 uppercase">Description</label>
-            <input type="text" id="adminCookieDesc" class="w-full mt-0.5 p-1.5 rounded-lg border border-slate-200 text-xs">
           </div>
         </div>
 
@@ -1497,7 +1497,7 @@
     const DEFAULT_PRIZES = {
       balloonSingle: {
         title: "The Berry General Store",
-        desc: "Breakfast at The Berry General Store with your parents",
+        desc: "Breakfast at The Berry General Store",
         icon: "🥐"
       },
       boxSingle: {
@@ -1511,16 +1511,16 @@
         icon: "💆‍♀️"
       },
       wheel: [
-        "Harbour Picnic",
         "Romantic Dinner",
-        "Spa Massage",
-        "Crazy Pasta!",
-        "Sunset Cruise",
         "Weekend Getaway",
         "Shopping Spree",
-        "Surprise Dessert"
+        "Surprise Dessert",
+        "New Runners",
+        "Movie Night",
+        "Open 1 Present",
+        "Mystery Prize"
       ],
-      presetWheelWinner: "Romantic Dinner",
+      presetWheelWinner: "Open 1 Present",
       wheelPrizeDesc: "Claimed from Hannah's 34th Birthday Wheel of Fortune!",
       cookieSingle: {
         title: "Crazy Pasta!",
@@ -1529,7 +1529,7 @@
       },
       candlesPrize: {
         title: "Grand Finale Mystery Surprise!",
-        desc: "A magical anniversary & birthday celebration adventure planned with all my love.",
+        desc: "Tonight we celebrate with your favourite cake 🎂!",
         icon: "🎂"
       },
       bonusKissGift: {
@@ -1539,41 +1539,58 @@
       },
       carouselPhotos: [
         {
-          url: "https://placehold.co/600x400/ffe4e9/831438?text=Hannah+%26+Dean+❤️",
-          caption: "Our Favourite Memories Together"
+          url: "IMG_3446.jpg",
+          fallback: "https://placehold.co/600x400/ffe4e9/831438?text=Sunny+Days+%26+Smiles+☀️",
+          caption: "Sunny Days & Big Smiles With You ☀️"
         },
         {
-          url: "https://placehold.co/600x400/fecdd7/9f1240?text=Sydney+Adventures+🌊",
-          caption: "Exploring Sydney Hand-in-Hand"
+          url: "IMG_4108.jpg",
+          fallback: "https://placehold.co/600x400/fed7aa/9a3412?text=Cozy+Movie+Nights+🍿",
+          caption: "Our Cozy Big Night In Together 🍿"
         },
         {
-          url: "https://placehold.co/600x400/fed7aa/9a3412?text=Sunset+Walks+🌅",
-          caption: "Chasing Golden Sunsets With You"
+          url: "IMG_4281.jpg",
+          fallback: "https://placehold.co/600x400/fecdd7/9f1240?text=Cheers+To+Us+🥂",
+          caption: "Cheers to My Favourite Person 🥂"
         },
         {
-          url: "https://placehold.co/600x400/e9d5ff/581c87?text=Best+Dates+%26+Wine+🍷",
-          caption: "Every Candlelight Dinner & Late Night Talk"
+          url: "IMG_4292.jpg",
+          fallback: "https://placehold.co/600x400/fee2e2/991b1b?text=Festive+Fun+%26+Laughs+🎄",
+          caption: "Festive Laughs & Matching Sweaters 🎄"
         },
         {
-          url: "https://placehold.co/600x400/ccfbf1/134e4a?text=Weekend+Getaways+🌿",
-          caption: "Road Trips & Cozy Weekend Escapes"
+          url: "IMG_8461.jpg",
+          fallback: "https://placehold.co/600x400/e0e7ff/3730a3?text=Road+Trip+Adventures+🚗",
+          caption: "Every Road Trip Is Better With You 🚗"
         },
         {
-          url: "https://placehold.co/600x400/fef08a/854d0e?text=Morning+Cuddles+☕",
-          caption: "Lazy Sunday Mornings & Your Beautiful Smile"
+          url: "EC19AB6C-92D8-4E71-A039-58FCA5C9DCEB.jpg",
+          fallback: "https://placehold.co/600x400/ccfbf1/134e4a?text=Tropical+Escapes+🌴",
+          caption: "Tropical Escapes & Endless Adventures 🌴"
         },
         {
-          url: "https://placehold.co/600x400/fbcfe8/831438?text=My+Favourite+Person+💖",
-          caption: "Happy 34th Birthday to My Whole World"
+          url: "IMG_0761.jpg",
+          fallback: "https://placehold.co/600x400/dcfce7/166534?text=Scenic+Lookouts+🌿",
+          caption: "On Top of the World With You 🌿"
+        },
+        {
+          url: "IMG_1746.jpg",
+          fallback: "https://placehold.co/600x400/fef3c7/92400e?text=Exploring+The+World+🏛️",
+          caption: "Exploring Ancient Wonders Hand-in-Hand 🏛️"
+        },
+        {
+          url: "IMG_2158.jpg",
+          fallback: "https://placehold.co/600x400/fbcfe8/831438?text=Golden+Hour+Love+🌅",
+          caption: "Golden Hour Drinks & Sunset Glow 🌅"
         }
       ],
       heroMessages: {
         initial: "Counting down every single heartbeat until your special day in Sydney, Australia.",
         afterGame0: "Breakfast surprise revealed! Next mystery unlocks soon.",
         afterGame1: "Present mystery solved! Get ready for your morning spa pampering.",
-        afterGame2: "Spa voucher in wallet! The Fortune Wheel spins early afternoon.",
-        afterGame3: "Fortune wheel spun! Time for dinner prophecies.",
-        afterGame4: "Dinner plans revealed! Grand Finale cake candles unlock next.",
+        afterGame2: "Spa voucher in wallet! Dinner prophecies unlock at 12:30 PM.",
+        afterGame3: "Dinner plans revealed! The Fortune Wheel spins at 4:00 PM.",
+        afterGame4: "Fortune wheel spun! Grand Finale cake candles unlock at 7:00 PM.",
         afterGame5: "Happy 34th Birthday Hannah! All surprises are yours to keep forever!"
       }
     };
@@ -1585,9 +1602,9 @@
       { id: 0, name: "Balloon Pop", timeStr: "8:00 AM", unlockISO: "2026-11-29T08:00:00+11:00", icon: "🎈", view: "game-balloons" },
       { id: 1, name: "Mystery Box", timeStr: "9:30 AM", unlockISO: "2026-11-29T09:30:00+11:00", icon: "🎁", view: "game-boxes" },
       { id: 2, name: "Gold Scratch", timeStr: "11:00 AM", unlockISO: "2026-11-29T11:00:00+11:00", icon: "✨", view: "game-scratch" },
-      { id: 3, name: "Fortune Wheel", timeStr: "12:30 PM", unlockISO: "2026-11-29T12:30:00+11:00", icon: "🎡", view: "game-wheel" },
-      { id: 4, name: "Fortune Cookie", timeStr: "2:00 PM", unlockISO: "2026-11-29T14:00:00+11:00", icon: "🥠", view: "game-cookie" },
-      { id: 5, name: "Blow Candles 🎂", timeStr: "3:00 PM", unlockISO: "2026-11-29T15:00:00+11:00", icon: "🎂", view: "game-candles" }
+      { id: 3, name: "Fortune Cookie", timeStr: "12:30 PM", unlockISO: "2026-11-29T12:30:00+11:00", icon: "🥠", view: "game-cookie" },
+      { id: 4, name: "Fortune Wheel", timeStr: "4:00 PM", unlockISO: "2026-11-29T16:00:00+11:00", icon: "🎡", view: "game-wheel" },
+      { id: 5, name: "Blow Candles 🎂", timeStr: "7:00 PM", unlockISO: "2026-11-29T19:00:00+11:00", icon: "🎂", view: "game-candles" }
     ];
 
     const gamePlayState = [
@@ -1731,8 +1748,8 @@
       GAME_SCHEDULE[1].unlockISO = `${selectedLiveDate}T09:30:00+11:00`;
       GAME_SCHEDULE[2].unlockISO = `${selectedLiveDate}T11:00:00+11:00`;
       GAME_SCHEDULE[3].unlockISO = `${selectedLiveDate}T12:30:00+11:00`;
-      GAME_SCHEDULE[4].unlockISO = `${selectedLiveDate}T14:00:00+11:00`;
-      GAME_SCHEDULE[5].unlockISO = `${selectedLiveDate}T15:00:00+11:00`;
+      GAME_SCHEDULE[4].unlockISO = `${selectedLiveDate}T16:00:00+11:00`;
+      GAME_SCHEDULE[5].unlockISO = `${selectedLiveDate}T19:00:00+11:00`;
 
       updateCountdownGate();
       renderArcadeHub();
@@ -1842,8 +1859,9 @@
       photos.forEach((photo, idx) => {
         const slide = document.createElement('div');
         slide.className = 'w-full h-full flex-shrink-0 relative overflow-hidden flex flex-col justify-end p-3.5';
+        const fallbackUrl = photo.fallback || `https://placehold.co/600x400/ffe4e9/831438?text=${encodeURIComponent(photo.caption || 'Hannah & Dean ❤️')}`;
         slide.innerHTML = `
-          <img src="${photo.url}" alt="Memory" class="absolute inset-0 w-full h-full object-cover">
+          <img src="${photo.url}" onerror="this.onerror=null; this.src='${fallbackUrl}';" alt="Memory" class="absolute inset-0 w-full h-full object-cover">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
           <p class="relative z-10 text-white font-serif font-bold text-xs tracking-wide drop-shadow">${photo.caption || ''}</p>
         `;
@@ -2851,7 +2869,7 @@
     }
 
     function spinWheel() {
-      if (isSpinning || gamePlayState[3].completed) return;
+      if (isSpinning || gamePlayState[4].completed) return;
       isSpinning = true;
 
       const prizes = getWheelPrizes();
@@ -2894,12 +2912,12 @@
             title: wonTitle,
             desc: descText,
             icon: '🎡',
-            gameId: 'game-3',
-            claimedAt: 'Game 4: Fortune Wheel'
+            gameId: 'game-4',
+            claimedAt: 'Game 5: Fortune Wheel'
           };
 
-          gamePlayState[3].completed = true;
-          gamePlayState[3].prizeWon = winningPrize;
+          gamePlayState[4].completed = true;
+          gamePlayState[4].prizeWon = winningPrize;
 
           setTimeout(() => {
             showPrizeModal(winningPrize);
@@ -2911,10 +2929,10 @@
     }
 
     /* =========================================================
-       GAME 5: FORTUNE COOKIE (Single Guaranteed Prophecy)
+       GAME 4: FORTUNE COOKIE (Single Guaranteed Prophecy)
        ========================================================= */
     function crackCookie(index) {
-      if (gamePlayState[4].completed) return;
+      if (gamePlayState[3].completed) return;
 
       playTone('unwrap');
 
@@ -2935,12 +2953,12 @@
         title: pData.title,
         desc: pData.desc,
         icon: pData.icon || '🍝',
-        gameId: 'game-4',
-        claimedAt: 'Game 5: Fortune Cookie'
+        gameId: 'game-3',
+        claimedAt: 'Game 4: Fortune Cookie'
       };
 
-      gamePlayState[4].completed = true;
-      gamePlayState[4].prizeWon = winningPrize;
+      gamePlayState[3].completed = true;
+      gamePlayState[3].prizeWon = winningPrize;
 
       setTimeout(() => {
         showPrizeModal(winningPrize);
