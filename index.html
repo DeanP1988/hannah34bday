@@ -1317,11 +1317,11 @@
             <span>📸</span> Photo Carousel Storage
           </h4>
           <span class="text-[9px] font-bold text-pink-700 bg-white px-2 py-0.5 rounded-full border border-pink-200">
-            Device Stored
+            GitHub & Device Synced
           </span>
         </div>
         <p class="text-[10px] text-slate-600 leading-snug">
-          Upload photos directly from your iPhone camera roll or library. Photos are compressed and saved directly on Hannah's device!
+          Upload photos from your phone OR paste a direct GitHub image link below.
         </p>
         <div class="flex items-center gap-2">
           <label class="flex-1 cursor-pointer py-2 px-3 rounded-xl bg-pink-600 hover:bg-pink-700 active:scale-95 text-white font-bold text-xs text-center shadow-xs transition-all flex items-center justify-center gap-1.5">
@@ -1329,9 +1329,18 @@
             <input type="file" id="photoFileInput" accept="image/*" multiple onchange="handlePhotoUpload(event)" class="hidden">
           </label>
           <button type="button" onclick="resetToDefaultPhotos()" class="py-2 px-3 rounded-xl bg-white border border-pink-200 text-pink-700 hover:bg-pink-50 font-bold text-xs active:scale-95 shadow-xs transition-all">
-            Reset Photos
+            Sync GitHub Photos
           </button>
         </div>
+
+        <!-- Paste GitHub / Direct Image URL -->
+        <div class="flex items-center gap-1.5 pt-1">
+          <input type="url" id="adminImageUrlInput" placeholder="Paste GitHub image URL (e.g. https://...)" class="flex-1 text-[11px] p-1.5 rounded-lg border border-pink-200 bg-white">
+          <button type="button" onclick="addPhotoByUrl()" class="py-1.5 px-3 rounded-lg bg-pink-600 text-white font-bold text-[10px] active:scale-95">
+            + Add URL
+          </button>
+        </div>
+
         <!-- Uploaded Photo List & Caption Editor -->
         <div id="adminPhotoThumbnails" class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
           <!-- Populated by JavaScript -->
@@ -1845,8 +1854,24 @@
     }
 
     /* =========================================================
-       PHOTO CAROUSEL RENDERING
+       PHOTO CAROUSEL RENDERING (With Smart Case-Insensitive GitHub Loader)
        ========================================================= */
+    function handleCarouselImgError(imgEl, originalUrl, fallbackUrl) {
+      const attempt = parseInt(imgEl.dataset.attempt || '0', 10);
+      // If it's a relative filename like IMG_3446.jpg, try .JPG, .jpeg, .JPEG before falling back
+      if (!originalUrl.startsWith('data:') && !originalUrl.startsWith('http')) {
+        const baseName = originalUrl.replace(/\.[^/.]+$/, '');
+        const variants = [`${baseName}.JPG`, `${baseName}.jpeg`, `${baseName}.JPEG`, `${baseName}.png`, `${baseName}.PNG`];
+        if (attempt < variants.length) {
+          imgEl.dataset.attempt = String(attempt + 1);
+          imgEl.src = variants[attempt];
+          return;
+        }
+      }
+      imgEl.onerror = null;
+      imgEl.src = fallbackUrl;
+    }
+
     function renderCarousel() {
       const track = document.getElementById('photoCarouselTrack');
       const dotsContainer = document.getElementById('carouselDots');
@@ -1861,7 +1886,7 @@
         slide.className = 'w-full h-full flex-shrink-0 relative overflow-hidden flex flex-col justify-end p-3.5';
         const fallbackUrl = photo.fallback || `https://placehold.co/600x400/ffe4e9/831438?text=${encodeURIComponent(photo.caption || 'Hannah & Dean ❤️')}`;
         slide.innerHTML = `
-          <img src="${photo.url}" onerror="this.onerror=null; this.src='${fallbackUrl}';" alt="Memory" class="absolute inset-0 w-full h-full object-cover">
+          <img src="${photo.url}" data-attempt="0" onerror="handleCarouselImgError(this, '${photo.url}', '${fallbackUrl}')" alt="Memory" class="absolute inset-0 w-full h-full object-cover">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
           <p class="relative z-10 text-white font-serif font-bold text-xs tracking-wide drop-shadow">${photo.caption || ''}</p>
         `;
@@ -2013,7 +2038,30 @@
       renderCarousel();
       renderAdminPhotoList();
       playTone('fanfare');
-      alert('Photo carousel restored to defaults!');
+      alert('Photo carousel synced with GitHub photos!');
+    }
+
+    async function addPhotoByUrl() {
+      const input = document.getElementById('adminImageUrlInput');
+      if (!input || !input.value.trim()) return;
+      let url = input.value.trim();
+
+      // Automatically convert standard GitHub blob links to raw image URLs
+      if (url.includes('github.com') && url.includes('/blob/')) {
+        url = url.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/');
+      }
+
+      if (!customPrizes.carouselPhotos) customPrizes.carouselPhotos = [];
+      customPrizes.carouselPhotos.push({
+        url: url,
+        caption: `Hannah & Dean Memory #${customPrizes.carouselPhotos.length + 1}`
+      });
+
+      await saveCarouselPhotosToStorage();
+      renderCarousel();
+      renderAdminPhotoList();
+      playTone('fanfare');
+      input.value = '';
     }
 
     function compressAndReadImage(file) {
