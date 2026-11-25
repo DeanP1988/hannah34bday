@@ -275,7 +275,7 @@
         </h2>
         <p class="text-xs text-rose-500 font-medium tracking-wide mt-1">For Hannah, With Love</p>
         <p id="heroSubtitleText" class="text-xs text-slate-600 mt-2 leading-relaxed max-w-xs mx-auto">
-          Counting down every single heartbeat until your special day in Sydney, Australia.
+          Counting down every single heartbeat until your special day!
         </p>
 
         <!-- Kiss from Dean Button & Bonus Unlock trigger -->
@@ -1333,6 +1333,14 @@
           </button>
         </div>
 
+        <!-- Diagnostic Scanner for GitHub Files -->
+        <div class="pt-1 flex items-center justify-between gap-2">
+          <button type="button" onclick="diagnoseGitHubPhotos()" class="w-full py-1.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-bold text-[10px] active:scale-95 transition-all">
+            🔍 Run GitHub Photo Diagnostic Check
+          </button>
+        </div>
+        <div id="githubDiagnosticOutput" class="hidden p-2 rounded-xl bg-slate-900 text-slate-100 font-mono text-[9px] space-y-1 max-h-32 overflow-y-auto"></div>
+
         <!-- Paste GitHub / Direct Image URL -->
         <div class="flex items-center gap-1.5 pt-1">
           <input type="url" id="adminImageUrlInput" placeholder="Paste GitHub image URL (e.g. https://...)" class="flex-1 text-[11px] p-1.5 rounded-lg border border-pink-200 bg-white">
@@ -1429,6 +1437,42 @@
             <input type="text" id="adminCandlesDesc" class="w-full mt-0.5 p-1.5 rounded-lg border border-slate-200 text-xs">
           </div>
         </div>
+
+        <!-- Home Screen Dynamic Messages Editor -->
+        <div class="p-3 bg-rose-50/70 rounded-2xl border border-rose-200 space-y-2">
+          <h4 class="font-bold text-xs text-rose-900">💌 Home Screen Messages (Under "For Hannah, With Love")</h4>
+          <p class="text-[9px] text-slate-600 leading-snug">
+            Customize the welcome note on the Home Screen that automatically updates as Hannah completes each game:
+          </p>
+          <div>
+            <label class="block text-[9px] font-bold text-slate-500 uppercase">Initial Welcome Message</label>
+            <input type="text" id="adminHeroInitial" class="w-full mt-0.5 p-1.5 rounded-lg border border-slate-200 text-xs bg-white">
+          </div>
+          <div>
+            <label class="block text-[9px] font-bold text-slate-500 uppercase">After Game 1 (Balloons)</label>
+            <input type="text" id="adminHeroGame0" class="w-full mt-0.5 p-1.5 rounded-lg border border-slate-200 text-xs bg-white">
+          </div>
+          <div>
+            <label class="block text-[9px] font-bold text-slate-500 uppercase">After Game 2 (Mystery Box)</label>
+            <input type="text" id="adminHeroGame1" class="w-full mt-0.5 p-1.5 rounded-lg border border-slate-200 text-xs bg-white">
+          </div>
+          <div>
+            <label class="block text-[9px] font-bold text-slate-500 uppercase">After Game 3 (Gold Scratch)</label>
+            <input type="text" id="adminHeroGame2" class="w-full mt-0.5 p-1.5 rounded-lg border border-slate-200 text-xs bg-white">
+          </div>
+          <div>
+            <label class="block text-[9px] font-bold text-slate-500 uppercase">After Game 4 (Fortune Cookie)</label>
+            <input type="text" id="adminHeroGame3" class="w-full mt-0.5 p-1.5 rounded-lg border border-slate-200 text-xs bg-white">
+          </div>
+          <div>
+            <label class="block text-[9px] font-bold text-slate-500 uppercase">After Game 5 (Fortune Wheel)</label>
+            <input type="text" id="adminHeroGame4" class="w-full mt-0.5 p-1.5 rounded-lg border border-slate-200 text-xs bg-white">
+          </div>
+          <div>
+            <label class="block text-[9px] font-bold text-slate-500 uppercase">After Game 6 (Candles Finale)</label>
+            <input type="text" id="adminHeroGame5" class="w-full mt-0.5 p-1.5 rounded-lg border border-slate-200 text-xs bg-white">
+          </div>
+        </div>
       </div>
 
       <!-- Workshop Bottom Save & Close Buttons -->
@@ -1511,7 +1555,7 @@
       },
       boxSingle: {
         title: "1 Present only",
-        desc: "Sorry but only 1 present for today and the rest tomorrow",
+        desc: "You can only open 1 present at this time",
         icon: "🎁"
       },
       scratch: {
@@ -1548,59 +1592,59 @@
       },
       carouselPhotos: [
         {
-          url: "IMG_3446.jpg",
+          url: "https://i.postimg.cc/sG5B5T4V/IMG-3446.jpg",
           fallback: "https://placehold.co/600x400/ffe4e9/831438?text=Sunny+Days+%26+Smiles+☀️",
           caption: "Sunny Days & Big Smiles With You ☀️"
         },
         {
-          url: "IMG_4108.jpg",
+          url: "https://i.postimg.cc/8fLFLZmP/IMG-4108.jpg",
           fallback: "https://placehold.co/600x400/fed7aa/9a3412?text=Cozy+Movie+Nights+🍿",
           caption: "Our Cozy Big Night In Together 🍿"
         },
         {
-          url: "IMG_4281.jpg",
+          url: "https://i.postimg.cc/G9Ds0pwy/IMG-4281.jpg",
           fallback: "https://placehold.co/600x400/fecdd7/9f1240?text=Cheers+To+Us+🥂",
           caption: "Cheers to My Favourite Person 🥂"
         },
         {
-          url: "IMG_4292.jpg",
+          url: "https://i.postimg.cc/G9Ds0pwG/IMG-4292.jpg",
           fallback: "https://placehold.co/600x400/fee2e2/991b1b?text=Festive+Fun+%26+Laughs+🎄",
           caption: "Festive Laughs & Matching Sweaters 🎄"
         },
         {
-          url: "IMG_8461.jpg",
+          url: "https://i.postimg.cc/MXBjkG2R/IMG-8461.jpg",
           fallback: "https://placehold.co/600x400/e0e7ff/3730a3?text=Road+Trip+Adventures+🚗",
           caption: "Every Road Trip Is Better With You 🚗"
         },
         {
-          url: "EC19AB6C-92D8-4E71-A039-58FCA5C9DCEB.jpg",
+          url: "https://i.postimg.cc/rR5d5fCv/EC19AB6C-92D8-4E71-A039-58FCA5C9DCEB.jpg",
           fallback: "https://placehold.co/600x400/ccfbf1/134e4a?text=Tropical+Escapes+🌴",
           caption: "Tropical Escapes & Endless Adventures 🌴"
         },
         {
-          url: "IMG_0761.jpg",
+          url: "https://i.postimg.cc/1VDgDvrm/IMG-0761.jpg",
           fallback: "https://placehold.co/600x400/dcfce7/166534?text=Scenic+Lookouts+🌿",
           caption: "On Top of the World With You 🌿"
         },
         {
-          url: "IMG_1746.jpg",
+          url: "https://i.postimg.cc/xNLkL639/IMG-1746.jpg",
           fallback: "https://placehold.co/600x400/fef3c7/92400e?text=Exploring+The+World+🏛️",
           caption: "Exploring Ancient Wonders Hand-in-Hand 🏛️"
         },
         {
-          url: "IMG_2158.jpg",
+          url: "https://i.postimg.cc/BP282mB4/IMG-2158.jpg",
           fallback: "https://placehold.co/600x400/fbcfe8/831438?text=Golden+Hour+Love+🌅",
           caption: "Golden Hour Drinks & Sunset Glow 🌅"
         }
       ],
       heroMessages: {
-        initial: "Counting down every single heartbeat until your special day in Sydney, Australia.",
+        initial: "Counting down every single heartbeat until your special day!",
         afterGame0: "Breakfast surprise revealed! Next mystery unlocks soon.",
-        afterGame1: "Present mystery solved! Get ready for your morning spa pampering.",
-        afterGame2: "Spa voucher in wallet! Dinner prophecies unlock at 12:30 PM.",
-        afterGame3: "Dinner plans revealed! The Fortune Wheel spins at 4:00 PM.",
-        afterGame4: "Fortune wheel spun! Grand Finale cake candles unlock at 7:00 PM.",
-        afterGame5: "Happy 34th Birthday Hannah! All surprises are yours to keep forever!"
+        afterGame1: "Present mystery solved! Love you so very much.",
+        afterGame2: "Thank you for everything you do for me the dogs!",
+        afterGame3: "Dinner plans revealed! You make everyday better!",
+        afterGame4: "Fortune wheel spun! Wouldn't want to spend everyday with anyone else.",
+        afterGame5: "Happy 34th Birthday Hannah! Hope you had a fun day!"
       }
     };
 
@@ -1728,6 +1772,24 @@
       const datePicker = document.getElementById('adminLiveDateInput');
       if (datePicker) datePicker.value = selectedLiveDate;
 
+      // Populate Home Screen Dynamic Hero Messages
+      const msgs = customPrizes.heroMessages || DEFAULT_PRIZES.heroMessages;
+      const hInit = document.getElementById('adminHeroInitial');
+      const hG0 = document.getElementById('adminHeroGame0');
+      const hG1 = document.getElementById('adminHeroGame1');
+      const hG2 = document.getElementById('adminHeroGame2');
+      const hG3 = document.getElementById('adminHeroGame3');
+      const hG4 = document.getElementById('adminHeroGame4');
+      const hG5 = document.getElementById('adminHeroGame5');
+
+      if (hInit) hInit.value = msgs.initial || DEFAULT_PRIZES.heroMessages.initial;
+      if (hG0) hG0.value = msgs.afterGame0 || DEFAULT_PRIZES.heroMessages.afterGame0;
+      if (hG1) hG1.value = msgs.afterGame1 || DEFAULT_PRIZES.heroMessages.afterGame1;
+      if (hG2) hG2.value = msgs.afterGame2 || DEFAULT_PRIZES.heroMessages.afterGame2;
+      if (hG3) hG3.value = msgs.afterGame3 || DEFAULT_PRIZES.heroMessages.afterGame3;
+      if (hG4) hG4.value = msgs.afterGame4 || DEFAULT_PRIZES.heroMessages.afterGame4;
+      if (hG5) hG5.value = msgs.afterGame5 || DEFAULT_PRIZES.heroMessages.afterGame5;
+
       const toggle = document.getElementById('adminBypassLockToggle');
       if (toggle) toggle.checked = bypassLock;
 
@@ -1847,6 +1909,26 @@
       if (kissTitle) customPrizes.bonusKissGift.title = kissTitle;
       if (kissDesc) customPrizes.bonusKissGift.desc = kissDesc;
 
+      // Home Screen Dynamic Hero Messages
+      if (!customPrizes.heroMessages) customPrizes.heroMessages = { ...DEFAULT_PRIZES.heroMessages };
+      const hInit = document.getElementById('adminHeroInitial')?.value.trim();
+      const hG0 = document.getElementById('adminHeroGame0')?.value.trim();
+      const hG1 = document.getElementById('adminHeroGame1')?.value.trim();
+      const hG2 = document.getElementById('adminHeroGame2')?.value.trim();
+      const hG3 = document.getElementById('adminHeroGame3')?.value.trim();
+      const hG4 = document.getElementById('adminHeroGame4')?.value.trim();
+      const hG5 = document.getElementById('adminHeroGame5')?.value.trim();
+
+      if (hInit) customPrizes.heroMessages.initial = hInit;
+      if (hG0) customPrizes.heroMessages.afterGame0 = hG0;
+      if (hG1) customPrizes.heroMessages.afterGame1 = hG1;
+      if (hG2) customPrizes.heroMessages.afterGame2 = hG2;
+      if (hG3) customPrizes.heroMessages.afterGame3 = hG3;
+      if (hG4) customPrizes.heroMessages.afterGame4 = hG4;
+      if (hG5) customPrizes.heroMessages.afterGame5 = hG5;
+
+      updateHeroLoveMessage();
+
       // Draw workshop wheel
       drawWorkshopWheel();
 
@@ -1856,20 +1938,83 @@
     /* =========================================================
        PHOTO CAROUSEL RENDERING (With Smart Case-Insensitive GitHub Loader)
        ========================================================= */
+    function resolveAssetUrl(relativeFilename) {
+      if (!relativeFilename || relativeFilename.startsWith('data:') || relativeFilename.startsWith('http')) {
+        return relativeFilename;
+      }
+      // Build explicit URL relative to current GitHub Pages path + cache buster
+      try {
+        const baseUrl = window.location.href.split('?')[0].split('#')[0];
+        const dirUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
+        return `${dirUrl}${relativeFilename}?v=2026`;
+      } catch (e) {
+        return relativeFilename;
+      }
+    }
+
     function handleCarouselImgError(imgEl, originalUrl, fallbackUrl) {
       const attempt = parseInt(imgEl.dataset.attempt || '0', 10);
-      // If it's a relative filename like IMG_3446.jpg, try .JPG, .jpeg, .JPEG before falling back
+      // Try uppercase/lowercase extensions (.JPG, .jpeg, .JPEG, .png, .heic)
       if (!originalUrl.startsWith('data:') && !originalUrl.startsWith('http')) {
         const baseName = originalUrl.replace(/\.[^/.]+$/, '');
-        const variants = [`${baseName}.JPG`, `${baseName}.jpeg`, `${baseName}.JPEG`, `${baseName}.png`, `${baseName}.PNG`];
+        const variants = [
+          `${baseName}.JPG`,
+          `${baseName}.jpeg`,
+          `${baseName}.JPEG`,
+          `${baseName}.png`,
+          `${baseName}.PNG`
+        ];
         if (attempt < variants.length) {
           imgEl.dataset.attempt = String(attempt + 1);
-          imgEl.src = variants[attempt];
+          imgEl.src = resolveAssetUrl(variants[attempt]);
           return;
         }
       }
       imgEl.onerror = null;
       imgEl.src = fallbackUrl;
+    }
+
+    async function diagnoseGitHubPhotos() {
+      const out = document.getElementById('githubDiagnosticOutput');
+      if (!out) return;
+      out.classList.remove('hidden');
+      out.innerHTML = '<div class="text-amber-300">Scanning GitHub repository path...</div>';
+
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      const dirUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
+      let report = `<div class="text-pink-300 break-all">Base URL: ${dirUrl}</div>`;
+
+      const photos = DEFAULT_PRIZES.carouselPhotos;
+      for (const p of photos) {
+        const baseName = p.url.replace(/\.[^/.]+$/, '');
+        const candidates = [p.url, `${baseName}.JPG`, `${baseName}.jpeg`, `${baseName}.JPEG`];
+        let foundUrl = null;
+        let contentType = '';
+
+        for (const cand of candidates) {
+          try {
+            const resp = await fetch(`${dirUrl}${cand}?t=${Date.now()}`, { method: 'HEAD' });
+            if (resp.ok) {
+              foundUrl = cand;
+              contentType = resp.headers.get('content-type') || 'unknown';
+              break;
+            }
+          } catch (e) {}
+        }
+
+        if (foundUrl) {
+          const isHeic = contentType.toLowerCase().includes('heic') || contentType.toLowerCase().includes('heif');
+          if (isHeic) {
+            report += `<div class="text-amber-400">⚠️ ${foundUrl}: Found, but format is HEIC (iPhone raw). Convert to JPEG!</div>`;
+          } else {
+            report += `<div class="text-emerald-400">✅ ${foundUrl}: Found (${contentType})</div>`;
+          }
+        } else {
+          report += `<div class="text-rose-400">❌ ${p.url}: 404 Not Found in this folder</div>`;
+        }
+      }
+
+      out.innerHTML = report;
     }
 
     function renderCarousel() {
@@ -1885,8 +2030,9 @@
         const slide = document.createElement('div');
         slide.className = 'w-full h-full flex-shrink-0 relative overflow-hidden flex flex-col justify-end p-3.5';
         const fallbackUrl = photo.fallback || `https://placehold.co/600x400/ffe4e9/831438?text=${encodeURIComponent(photo.caption || 'Hannah & Dean ❤️')}`;
+        const resolvedSrc = resolveAssetUrl(photo.url);
         slide.innerHTML = `
-          <img src="${photo.url}" data-attempt="0" onerror="handleCarouselImgError(this, '${photo.url}', '${fallbackUrl}')" alt="Memory" class="absolute inset-0 w-full h-full object-cover">
+          <img src="${resolvedSrc}" data-attempt="0" onerror="handleCarouselImgError(this, '${photo.url}', '${fallbackUrl}')" alt="Memory" class="absolute inset-0 w-full h-full object-cover">
           <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
           <p class="relative z-10 text-white font-serif font-bold text-xs tracking-wide drop-shadow">${photo.caption || ''}</p>
         `;
@@ -1963,10 +2109,12 @@
         const req = store.get('carouselPhotos');
 
         req.onsuccess = () => {
-          if (req.result && Array.isArray(req.result.data) && req.result.data.length > 0) {
+          // Always ensure latest hardcoded Postimg URLs load unless user explicitly uploaded custom base64 photos
+          if (req.result && Array.isArray(req.result.data) && req.result.data.some(p => p.url.startsWith('data:'))) {
             customPrizes.carouselPhotos = req.result.data;
           } else {
             customPrizes.carouselPhotos = JSON.parse(JSON.stringify(DEFAULT_PRIZES.carouselPhotos));
+            saveCarouselPhotosToStorage();
           }
           renderCarousel();
           renderAdminPhotoList();
@@ -2000,8 +2148,10 @@
       photos.forEach((item, idx) => {
         const row = document.createElement('div');
         row.className = 'flex items-center gap-2 p-1.5 bg-white rounded-xl border border-pink-200/80 shadow-xs';
+        const thumbSrc = resolveAssetUrl(item.url);
+        const fallbackUrl = item.fallback || `https://placehold.co/100x100/ffe4e9/831438?text=%23${idx + 1}`;
         row.innerHTML = `
-          <img src="${item.url}" alt="Preview" class="w-10 h-10 object-cover rounded-lg border border-pink-100 flex-shrink-0">
+          <img src="${thumbSrc}" onerror="this.onerror=null;this.src='${fallbackUrl}'" alt="Preview" class="w-10 h-10 object-cover rounded-lg border border-pink-100 flex-shrink-0">
           <input type="text" value="${item.caption || ''}" onchange="updatePhotoCaption(${idx}, this.value)" placeholder="Photo caption..." class="flex-1 text-[11px] p-1 border border-slate-200 rounded-lg">
           <button type="button" onclick="deletePhotoSlide(${idx})" class="text-xs text-rose-500 hover:text-rose-700 p-1 px-2 font-bold" title="Delete Photo">✕</button>
         `;
