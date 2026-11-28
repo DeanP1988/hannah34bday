@@ -158,76 +158,6 @@
 <body class="bg-gradient-to-b from-rose-50 via-blush-50 to-pink-100 min-h-screen text-slate-800 flex flex-col font-sans antialiased overflow-x-hidden">
 
   <!-- =========================================================
-       PRE-APP COUNTDOWN LANDING GATE (29/11/2026 12:00 AM ADST)
-       ========================================================= -->
-  <div id="countdownGateView" class="fixed inset-0 z-50 bg-gradient-to-b from-rose-950 via-slate-950 to-pink-950 text-white flex flex-col justify-between px-6 py-8 pt-10 sm:pt-14 overflow-y-auto select-none transition-opacity duration-700">
-    <!-- Top Bar with Secret Workshop Access embedded into the Birthday Edition bubble -->
-    <div class="flex items-center justify-center max-w-sm mx-auto w-full pt-4">
-      <button onclick="openAdminModal()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 text-[10px] font-bold tracking-widest text-pink-200 uppercase active:scale-95 transition-all shadow-sm focus:outline-none" title="Dean's Secret Workshop">
-        <span>✨</span> Hannah's Birthday Edition
-      </button>
-    </div>
-
-    <!-- Main Center Hero & Live Counter -->
-    <div class="flex-1 flex flex-col items-center justify-center text-center my-6 max-w-sm mx-auto w-full space-y-6">
-      <div class="relative">
-        <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-rose-500 via-pink-400 to-amber-300 flex items-center justify-center text-white text-3xl font-serif font-bold shadow-2xl shadow-rose-500/50 border border-white/30 animate-pulse-subtle">
-          34
-        </div>
-        <span class="absolute -bottom-1 -right-1 text-2xl animate-bounce">🎂</span>
-      </div>
-
-      <div class="space-y-1.5">
-        <h1 class="font-serif text-3xl font-bold tracking-tight text-white drop-shadow">
-          Hannah's 34th Birthday
-        </h1>
-        <p class="text-xs text-rose-300 font-medium tracking-wide">
-          Countdown to 29 November 2026 • 12:00 AM ADST
-        </p>
-      </div>
-
-      <!-- Live 4-Card Digital Countdown Display -->
-      <div class="grid grid-cols-4 gap-2.5 w-full pt-2">
-        <!-- Days -->
-        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-2.5 flex flex-col items-center shadow-lg">
-          <span id="gateDays" class="text-2xl font-extrabold font-serif text-rose-300 tracking-tight">00</span>
-          <span class="text-[9px] uppercase font-bold text-slate-300 mt-0.5 tracking-wider">Days</span>
-        </div>
-        <!-- Hours -->
-        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-2.5 flex flex-col items-center shadow-lg">
-          <span id="gateHours" class="text-2xl font-extrabold font-serif text-rose-300 tracking-tight">00</span>
-          <span class="text-[9px] uppercase font-bold text-slate-300 mt-0.5 tracking-wider">Hours</span>
-        </div>
-        <!-- Minutes -->
-        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-2.5 flex flex-col items-center shadow-lg">
-          <span id="gateMins" class="text-2xl font-extrabold font-serif text-rose-300 tracking-tight">00</span>
-          <span class="text-[9px] uppercase font-bold text-slate-300 mt-0.5 tracking-wider">Mins</span>
-        </div>
-        <!-- Seconds -->
-        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-2.5 flex flex-col items-center shadow-lg">
-          <span id="gateSecs" class="text-2xl font-extrabold font-serif text-amber-300 tracking-tight">00</span>
-          <span class="text-[9px] uppercase font-bold text-slate-300 mt-0.5 tracking-wider">Secs</span>
-        </div>
-      </div>
-
-      <!-- Sweet Love Note -->
-      <p id="gateMessageText" class="text-xs text-slate-300 leading-relaxed max-w-xs px-2 italic">
-        "Counting down every second until we celebrate you, my favourite person in the whole universe."
-      </p>
-    </div>
-
-    <!-- Bottom Action Button Container -->
-    <div class="max-w-sm mx-auto w-full pt-2 pb-4 text-center space-y-2.5">
-      <button id="enterAppBtn" onclick="enterAppFromGate()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 text-white font-bold text-sm shadow-xl shadow-rose-900/40 active:scale-95 transition-all opacity-80 cursor-not-allowed">
-        🔒 Birthday Surprises Locked
-      </button>
-      <p id="gateHintText" class="text-[10px] text-slate-400">
-        Surprises unlock automatically at midnight Sydney ADST
-      </p>
-    </div>
-  </div>
-
-  <!-- =========================================================
        TOP APP HEADER
        ========================================================= -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-white/75 border-b border-rose-100/80 px-4 py-3 flex items-center justify-between">
@@ -1222,13 +1152,6 @@
         </div>
 
         <div class="pt-2 border-t border-amber-200/60 flex items-center justify-between">
-          <span class="text-[10px] text-slate-500">Countdown Gate:</span>
-          <button onclick="returnToCountdownGate()" class="text-[10px] font-bold text-amber-800 bg-white border border-amber-300 px-2.5 py-1 rounded-full active:scale-95 shadow-sm">
-            Show Gate ⏳
-          </button>
-        </div>
-
-        <div class="pt-2 border-t border-amber-200/60 flex items-center justify-between">
           <span class="text-[10px] text-slate-500">Happy Birthday Music:</span>
           <button onclick="playHappyBirthdaySong()" class="text-[10px] font-bold text-rose-700 bg-rose-100 hover:bg-rose-200 border border-rose-300 px-3 py-1 rounded-full active:scale-95 shadow-sm flex items-center gap-1">
             <span>🎵</span> Play Tune Test
@@ -1537,10 +1460,7 @@
     let enteredPin = '';
 
     let selectedLiveDate = '2026-11-29';
-    let TARGET_BIRTHDAY_GATE_ISO = `${selectedLiveDate}T00:00:00+11:00`;
-    let birthdayGatePassed = false;
     let bypassLock = false;
-    let gateTimerInterval = null;
 
     let kissesCount = 0;
     let bonusGiftClaimed = false;
@@ -1668,6 +1588,91 @@
       { completed: false, prizeWon: null },
       { completed: false, prizeWon: null }
     ];
+
+    /* =========================================================
+       PERSISTENT STATE STORAGE (LOCALSTORAGE)
+       ========================================================= */
+    const STORAGE_KEY = 'hannah_34th_bday_state_v1';
+
+    function saveAppState() {
+      try {
+        const stateToSave = {
+          gamePlayState,
+          walletSurprises,
+          kissesCount,
+          bonusGiftClaimed,
+          selectedLiveDate,
+          bypassLock,
+          customPrizes: {
+            ...customPrizes,
+            carouselPhotos: undefined // Photos are stored in IndexedDB
+          }
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave));
+      } catch (e) {
+        console.warn('Could not save app state to localStorage:', e);
+      }
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+
+        if (Array.isArray(saved.gamePlayState)) {
+          saved.gamePlayState.forEach((s, i) => {
+            if (gamePlayState[i] && s) {
+              gamePlayState[i].completed = !!s.completed;
+              gamePlayState[i].prizeWon = s.prizeWon || null;
+            }
+          });
+        }
+
+        if (Array.isArray(saved.walletSurprises)) {
+          walletSurprises = saved.walletSurprises;
+        }
+
+        if (typeof saved.kissesCount === 'number') {
+          kissesCount = saved.kissesCount;
+          const badge = document.getElementById('kissCountBadge');
+          if (badge) badge.textContent = kissesCount;
+        }
+
+        if (typeof saved.bonusGiftClaimed === 'boolean') {
+          bonusGiftClaimed = saved.bonusGiftClaimed;
+        }
+
+        if (kissesCount >= 10 && !bonusGiftClaimed) {
+          document.getElementById('bonusGiftBtn')?.classList.remove('hidden');
+        }
+
+        if (saved.selectedLiveDate) {
+          selectedLiveDate = saved.selectedLiveDate;
+          GAME_SCHEDULE[0].unlockISO = `${selectedLiveDate}T08:00:00+11:00`;
+          GAME_SCHEDULE[1].unlockISO = `${selectedLiveDate}T09:30:00+11:00`;
+          GAME_SCHEDULE[2].unlockISO = `${selectedLiveDate}T11:00:00+11:00`;
+          GAME_SCHEDULE[3].unlockISO = `${selectedLiveDate}T12:30:00+11:00`;
+          GAME_SCHEDULE[4].unlockISO = `${selectedLiveDate}T16:00:00+11:00`;
+          GAME_SCHEDULE[5].unlockISO = `${selectedLiveDate}T19:00:00+11:00`;
+        }
+
+        if (typeof saved.bypassLock === 'boolean') {
+          bypassLock = saved.bypassLock;
+        }
+
+        if (saved.customPrizes) {
+          const existingPhotos = customPrizes.carouselPhotos;
+          customPrizes = {
+            ...DEFAULT_PRIZES,
+            ...saved.customPrizes,
+            carouselPhotos: existingPhotos
+          };
+        }
+      } catch (e) {
+        console.warn('Could not load app state from localStorage:', e);
+      }
+    }
 
     /* =========================================================
        PIN CODE MODAL & DEAN'S WORKSHOP MANAGEMENT
@@ -1806,14 +1811,13 @@
 
     function toggleBypassLock(checked) {
       bypassLock = checked;
-      updateCountdownGate();
+      saveAppState();
       renderArcadeHub();
     }
 
     function updateScheduledEventDate(newDateStr) {
       if (!newDateStr) return;
       selectedLiveDate = newDateStr;
-      TARGET_BIRTHDAY_GATE_ISO = `${selectedLiveDate}T00:00:00+11:00`;
 
       GAME_SCHEDULE[0].unlockISO = `${selectedLiveDate}T08:00:00+11:00`;
       GAME_SCHEDULE[1].unlockISO = `${selectedLiveDate}T09:30:00+11:00`;
@@ -1822,7 +1826,7 @@
       GAME_SCHEDULE[4].unlockISO = `${selectedLiveDate}T16:00:00+11:00`;
       GAME_SCHEDULE[5].unlockISO = `${selectedLiveDate}T19:00:00+11:00`;
 
-      updateCountdownGate();
+      saveAppState();
       renderArcadeHub();
     }
 
@@ -1847,20 +1851,12 @@
       scratchCardsInited = false;
       scratchRevealed = false;
       activeScratchCardIndex = null;
+      saveAppState();
       updateWalletBadges();
+      updateHeroLoveMessage();
       renderArcadeHub();
       renderWalletView();
       alert('All 6 games and wallet prizes have been reset for Hannah!');
-    }
-
-    function returnToCountdownGate() {
-      closeAdminModal();
-      const gate = document.getElementById('countdownGateView');
-      if (gate) {
-        gate.classList.remove('hidden', 'pointer-events-none');
-        gate.style.opacity = '1';
-        window.scrollTo(0, 0);
-      }
     }
 
     function saveAdminSettings() {
@@ -1928,6 +1924,7 @@
       if (hG5) customPrizes.heroMessages.afterGame5 = hG5;
 
       updateHeroLoveMessage();
+      saveAppState();
 
       // Draw workshop wheel
       drawWorkshopWheel();
@@ -2489,11 +2486,20 @@
       // Initialize game visuals if entering specific games
       if (targetViewId === 'view-arcade-hub') {
         renderArcadeHub();
+      } else if (targetViewId === 'game-balloons') {
+        if (gamePlayState[0].completed) { navigateTo('view-arcade-hub'); showAlreadyClaimedNotice(); return; }
+      } else if (targetViewId === 'game-boxes') {
+        if (gamePlayState[1].completed) { navigateTo('view-arcade-hub'); showAlreadyClaimedNotice(); return; }
       } else if (targetViewId === 'game-scratch') {
+        if (gamePlayState[2].completed) { navigateTo('view-arcade-hub'); showAlreadyClaimedNotice(); return; }
         setTimeout(initScratchCanvas, 50);
+      } else if (targetViewId === 'game-cookie') {
+        if (gamePlayState[3].completed) { navigateTo('view-arcade-hub'); showAlreadyClaimedNotice(); return; }
       } else if (targetViewId === 'game-wheel') {
+        if (gamePlayState[4].completed) { navigateTo('view-arcade-hub'); showAlreadyClaimedNotice(); return; }
         setTimeout(initWheel, 50);
       } else if (targetViewId === 'game-candles') {
+        if (gamePlayState[5].completed) { navigateTo('view-arcade-hub'); showAlreadyClaimedNotice(); return; }
         setTimeout(initCandlesGame, 50);
       } else if (targetViewId === 'view-wallet') {
         renderWalletView();
@@ -2645,6 +2651,7 @@
 
       gamePlayState[0].completed = true;
       gamePlayState[0].prizeWon = winningPrize;
+      saveAppState();
 
       setTimeout(() => {
         showPrizeModal(winningPrize);
@@ -2682,6 +2689,7 @@
 
       gamePlayState[1].completed = true;
       gamePlayState[1].prizeWon = winningPrize;
+      saveAppState();
 
       setTimeout(() => {
         showPrizeModal(winningPrize);
@@ -2713,6 +2721,7 @@
         walletSurprises.push(pendingPrize);
         pendingPrize = null;
       }
+      saveAppState();
       document.getElementById('prizeModal')?.classList.add('hidden');
       updateWalletBadges();
       updateHeroLoveMessage();
@@ -2805,11 +2814,13 @@
           playTone('fanfare');
         }
       }
+      saveAppState();
     }
 
     function claimBonusKissGift() {
       if (bonusGiftClaimed) return;
       bonusGiftClaimed = true;
+      saveAppState();
 
       const bonusBtn = document.getElementById('bonusGiftBtn');
       if (bonusBtn) bonusBtn.classList.add('hidden');
@@ -2832,6 +2843,7 @@
       if (badge) badge.textContent = kissesCount;
       const bonusBtn = document.getElementById('bonusGiftBtn');
       if (bonusBtn) bonusBtn.classList.remove('hidden');
+      saveAppState();
       alert('Bonus button unlocked on the Home screen!');
     }
 
@@ -2842,6 +2854,7 @@
       if (badge) badge.textContent = '0';
       const bonusBtn = document.getElementById('bonusGiftBtn');
       if (bonusBtn) bonusBtn.classList.add('hidden');
+      saveAppState();
       alert('Kisses counter reset to 0!');
     }
 
@@ -2977,6 +2990,7 @@
             };
             gamePlayState[2].completed = true;
             gamePlayState[2].prizeWon = winningPrize;
+            saveAppState();
 
             setTimeout(() => {
               showPrizeModal(winningPrize);
@@ -3116,6 +3130,7 @@
 
           gamePlayState[4].completed = true;
           gamePlayState[4].prizeWon = winningPrize;
+          saveAppState();
 
           setTimeout(() => {
             showPrizeModal(winningPrize);
@@ -3157,6 +3172,7 @@
 
       gamePlayState[3].completed = true;
       gamePlayState[3].prizeWon = winningPrize;
+      saveAppState();
 
       setTimeout(() => {
         showPrizeModal(winningPrize);
@@ -3249,6 +3265,7 @@
 
         gamePlayState[5].completed = true;
         gamePlayState[5].prizeWon = winningPrize;
+        saveAppState();
 
         setTimeout(() => {
           showPrizeModal(winningPrize);
@@ -3326,119 +3343,6 @@
     }
 
     /* =========================================================
-       COUNTDOWN LANDING GATE LOGIC (29/11/2026 12:00 AM ADST)
-       ========================================================= */
-    function updateCountdownGate() {
-      const targetTime = new Date(TARGET_BIRTHDAY_GATE_ISO).getTime();
-      const now = new Date().getTime();
-      const diff = targetTime - now;
-
-      const dEl = document.getElementById('gateDays');
-      const hEl = document.getElementById('gateHours');
-      const mEl = document.getElementById('gateMins');
-      const sEl = document.getElementById('gateSecs');
-      const enterBtn = document.getElementById('enterAppBtn');
-      const hintText = document.getElementById('gateHintText');
-
-      if (diff <= 0 || bypassLock) {
-        birthdayGatePassed = true;
-        if (dEl) dEl.textContent = '00';
-        if (hEl) hEl.textContent = '00';
-        if (mEl) mEl.textContent = '00';
-        if (sEl) sEl.textContent = '00';
-
-        if (enterBtn) {
-          enterBtn.classList.remove('opacity-80', 'cursor-not-allowed');
-          enterBtn.classList.add('animate-bounce', 'ring-4', 'ring-rose-400/50');
-          enterBtn.innerHTML = bypassLock && diff > 0 
-            ? '✨ Dean Test Bypass: Enter App &rarr;' 
-            : '🎉 Happy Birthday Hannah! Open App 💖';
-        }
-
-        if (hintText) {
-          hintText.textContent = 'Tap above to begin your birthday arcade surprises!';
-        }
-      } else {
-        birthdayGatePassed = false;
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-        if (dEl) dEl.textContent = String(days).padStart(2, '0');
-        if (hEl) hEl.textContent = String(hours).padStart(2, '0');
-        if (mEl) mEl.textContent = String(minutes).padStart(2, '0');
-        if (sEl) sEl.textContent = String(seconds).padStart(2, '0');
-
-        if (enterBtn) {
-          enterBtn.classList.add('opacity-80', 'cursor-not-allowed');
-          enterBtn.classList.remove('animate-bounce', 'ring-4', 'ring-rose-400/50');
-          enterBtn.innerHTML = '🔒 Birthday Surprises Locked';
-        }
-
-        if (hintText) {
-          hintText.textContent = 'Surprises unlock automatically at midnight Sydney ADST';
-        }
-      }
-    }
-
-    async function enterAppFromGate() {
-      if (!birthdayGatePassed && !bypassLock) {
-        playTone('pop');
-        const hintText = document.getElementById('gateHintText');
-        if (hintText) {
-          hintText.textContent = `⏳ Patience, beautiful girl! Countdown ends at midnight ${selectedLiveDate}!`;
-          hintText.classList.add('text-amber-300');
-          setTimeout(() => {
-            hintText.classList.remove('text-amber-300');
-          }, 3000);
-        }
-        return;
-      }
-
-      // Automatically request iPhone Lock Screen Push Notification permission on user tap
-      if ('Notification' in window && Notification.permission === 'default') {
-        try {
-          const perm = await Notification.requestPermission();
-          checkNotificationStatus();
-          if (perm === 'granted') {
-            const field = document.getElementById('adminPushEndpointField');
-            if (field) field.value = 'https://push.apple.com/sub/' + Math.random().toString(36).substring(2);
-          }
-        } catch (e) {
-          console.warn('Notification permission prompt skipped or dismissed', e);
-        }
-      }
-
-      // Play the full synthesized Happy Birthday melody for Hannah!
-      playHappyBirthdaySong();
-
-      confetti({
-        particleCount: 70,
-        spread: 80,
-        origin: { y: 0.6 }
-      });
-
-      // Instantly scroll window and document root to the very top
-      window.scrollTo(0, 0);
-      document.body.scrollTop = 0;
-      document.documentElement.scrollTop = 0;
-
-      const gate = document.getElementById('countdownGateView');
-      if (gate) {
-        gate.style.opacity = '0';
-        gate.classList.add('pointer-events-none');
-        setTimeout(() => {
-          gate.classList.add('hidden');
-          // Re-affirm scroll position once gate element is hidden
-          window.scrollTo(0, 0);
-          document.body.scrollTop = 0;
-          document.documentElement.scrollTop = 0;
-        }, 700);
-      }
-    }
-
-    /* =========================================================
        16. INITIALIZE ON LOAD
        ========================================================= */
     window.onload = function() {
@@ -3446,9 +3350,6 @@
       window.scrollTo(0, 0);
       document.body.scrollTop = 0;
       document.documentElement.scrollTop = 0;
-
-      const countdownGate = document.getElementById('countdownGateView');
-      if (countdownGate) countdownGate.scrollTop = 0;
 
       // Generate lovely pink cake app icon with "34" for iPhone Home Screen & PWA
       function generateCakeAppIcon(size = 512) {
@@ -3674,19 +3575,14 @@
       const manifestUrl = URL.createObjectURL(manifestBlob);
       const manifestLink = document.getElementById('manifestLink');
       if (manifestLink) manifestLink.href = manifestUrl;
-
-      // Load saved photos from device storage
+      // Load saved photos & persistent game state from device storage
+      loadAppState();
       loadSavedPhotos();
 
       updateWalletBadges();
       updateHeroLoveMessage();
       renderCarousel();
       renderArcadeHub();
-
-      // Initialize live gate countdown ticker
-      updateCountdownGate();
-      if (gateTimerInterval) clearInterval(gateTimerInterval);
-      gateTimerInterval = setInterval(updateCountdownGate, 1000);
 
       // Listen for text area changes inside workshop for live preview
       const wheelInput = document.getElementById('adminWheelSlices');
